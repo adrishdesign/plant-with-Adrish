@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore a searchable plant encyclopedia with names, facts and growing guides.">
+<title>planting with Adrish — Plant Encyclopedia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">✿</span><span>planting with Adrish</span></a>
+  <nav><a href="#explore">Explore plants</a><a href="#play">Play & learn</a><a href="#guides">Growing guides</a><a href="#about">About</a></nav>
+  <a class="nav-cta" href="#explore">Find a plant <span>↗</span></a>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR GROWING KNOWLEDGE GARDEN</div>
+    <h1>Get to know<br>the <em>green world.</em></h1>
+    <p class="hero-text">Discover plants from around the world. Learn their names, explore their stories, and find out how to help them thrive.</p>
+    <a class="primary-btn" href="#explore">Explore the plant library <span>→</span></a>
+    <div class="hero-stats"><div><strong>100K+</strong><small>plant records to explore*</small></div><div><strong>🌱</strong><small>Growing tips & guides</small></div><div><strong>Free</strong><small>Open plant discovery</small></div></div>
+  </div>
+  <div class="hero-art">
+    <div class="sun"></div><div class="hero-note">A little more green<br>every day <span>♡</span></div>
+    <img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1000&q=85" alt="Lush green tropical leaves">
+    <div class="floating-tag"><span>✿</span><div><b>Grow curious</b><small>Learn something new</small></div></div>
+  </div>
+</section>
+
+
+<section class="play-section" id="play">
+  <div class="play-heading">
+    <div><div class="eyebrow">A LITTLE GARDEN MAGIC</div><h2>Let's make learning <em>grow!</em></h2></div>
+    <p>Collect plant facts, try a quick quiz and complete tiny gardening missions.</p>
+  </div>
+  <div class="fun-grid">
+    <article class="feature-card plant-of-day">
+      <div class="feature-top"><span class="feature-label">🌟 PLANT SPOTLIGHT</span><span class="sparkle">✦</span></div>
+      <div class="spotlight-emoji" id="spotlightEmoji">🌺</div>
+      <div class="spotlight-copy"><small>MEET TODAY'S PLANT</small><h3 id="spotlightName">Hibiscus</h3><p id="spotlightFact">A tropical beauty with bold, colourful flowers.</p><button class="light-btn" id="spotlightButton">Explore this plant ↗</button></div>
+    </article>
+    <article class="feature-card quiz-card">
+      <div class="feature-top"><span class="feature-label">🧠 THE GREEN QUIZ</span><span class="quiz-count" id="quizCount">1 / 3</span></div>
+      <div class="quiz-content"><div class="quiz-emoji">🌱</div><h3 id="quizQuestion">Which part of a plant usually absorbs water from the soil?</h3><div id="quizOptions" class="quiz-options"></div><p id="quizFeedback" class="quiz-feedback" aria-live="polite">Pick an answer to grow your score!</p><button class="quiz-next" id="quizNext" hidden>Next question →</button></div>
+    </article>
+    <article class="feature-card mission-card">
+      <div class="feature-top"><span class="feature-label">🎯 YOUR GARDEN MISSIONS</span><span class="mission-stamp">TODAY</span></div>
+      <div class="mission-intro"><span>Small steps make happy plants.</span><strong id="missionProgress">0 / 3 done</strong></div>
+      <div class="progress-track"><span id="missionProgressBar"></span></div>
+      <label class="mission"><input type="checkbox" class="mission-check"><span class="mission-icon">💧</span><span><b>Check the soil</b><small>Feel the soil before watering.</small></span></label>
+      <label class="mission"><input type="checkbox" class="mission-check"><span class="mission-icon">☀️</span><span><b>Find the sunlight</b><small>Notice how light reaches a plant.</small></span></label>
+      <label class="mission"><input type="checkbox" class="mission-check"><span class="mission-icon">🍃</span><span><b>Look closely</b><small>Spot a new leaf or a tiny detail.</small></span></label>
+      <p class="mission-cheer" id="missionCheer">You've got this, garden explorer! 🌼</p>
+    </article>
+  </div>
+</section>
+
+<section class="search-section" id="explore">
+  <div class="section-heading"><div><div class="eyebrow">THE PLANT LIBRARY</div><h2>What would you like to grow?</h2></div><p>Search by common or scientific name.</p></div>
+  <form id="searchForm" class="search-box">
+    <span class="search-icon">⌕</span><input id="plantSearch" type="search" placeholder="Try “Sunflower”, “Mango” or “Monstera”…" autocomplete="off" aria-label="Search plants">
+    <button type="submit">Search plants <span>→</span></button>
+  </form>
+  <div class="quick-row"><span>Popular searches</span><button class="chip" data-search="Rosa">Rose</button><button class="chip" data-search="Mangifera indica">Mango</button><button class="chip" data-search="Helianthus annuus">Sunflower</button><button class="chip" data-search="Ocimum basilicum">Basil</button></div>
+  <div class="library-meta"><span id="resultCount">A few plants to get you started</span><span class="source-note">Plant names powered by GBIF</span></div>
+  <div id="results" class="plant-grid" aria-live="polite">
+    <article class="plant-card"><div class="plant-photo photo-rose">🌹</div><div class="plant-info"><span class="plant-type">FLOWERING PLANT</span><h3>Rose</h3><p><i>Rosa</i> · Genus</p><button class="text-btn" data-detail="rose">Discover plant <span>→</span></button></div></article>
+    <article class="plant-card"><div class="plant-photo photo-sun">🌻</div><div class="plant-info"><span class="plant-type">FLOWERING PLANT</span><h3>Sunflower</h3><p><i>Helianthus annuus</i></p><button class="text-btn" data-detail="sunflower">Discover plant <span>→</span></button></div></article>
+    <article class="plant-card"><div class="plant-photo photo-mango">🥭</div><div class="plant-info"><span class="plant-type">FRUIT TREE</span><h3>Mango</h3><p><i>Mangifera indica</i></p><button class="text-btn" data-detail="mango">Discover plant <span>→</span></button></div></article>
+  </div>
+  <div id="status" class="status" role="status"></div>
+  <div class="load-more-wrap"><button id="loadMore" class="secondary-btn" hidden>Load more plants <span>↓</span></button></div>
+</section>
+
+<section class="guide-section" id="guides">
+  <div class="guide-intro"><div class="eyebrow">FROM SEED TO SPROUT</div><h2>Good things grow<br><em>with a little care.</em></h2><p>New to gardening? Start with the basics. A few thoughtful steps can make all the difference.</p><a href="#planting-basics" class="text-btn">Read the beginner's guide <span>→</span></a></div>
+  <div class="guide-cards" id="planting-basics">
+    <article class="guide-card"><div class="guide-icon">☀️</div><span>01 / LIGHT</span><h3>Find the right light</h3><p>Check whether your plant prefers full sun, partial shade or a bright spot indoors.</p></article>
+    <article class="guide-card"><div class="guide-icon">🪴</div><span>02 / SOIL</span><h3>Prepare the soil</h3><p>Use a suitable, well-draining growing mix and a pot or bed with drainage.</p></article>
+    <article class="guide-card"><div class="guide-icon">💧</div><span>03 / WATER</span><h3>Water thoughtfully</h3><p>Check the soil before watering. Keep it suited to the plant, not constantly soggy.</p></article>
+    <article class="guide-card"><div class="guide-icon">🌱</div><span>04 / CARE</span><h3>Give it time</h3><p>Watch for new growth, remove dead leaves and adjust care as the seasons change.</p></article>
+  </div>
+</section>
+
+<section class="tip-banner">
+  <div class="tip-leaf">🌿</div><div><span>GARDENING NOTE</span><h2>Every plant has its own rhythm.</h2><p>Always check the needs of the exact species and your local climate before planting.</p></div>
+</section>
+</main>
+
+<footer id="about"><a class="brand" href="#"><span class="brand-mark">✿</span><span>planting with Adrish</span></a><p>A growing encyclopedia for curious plant lovers.</p><small>*The searchable catalogue uses the GBIF species database. Coverage and common-name availability vary by plant and region. Cultivation tips are general guidance, not a substitute for species-specific advice.</small><div class="footer-bottom">© 2026 planting with Adrish · Made to help good things grow 🌱</div></footer>
+
+<div id="plantModal" class="modal" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" data-close aria-label="Close">×</button>
+    <div class="modal-kicker">PLANT FIELD GUIDE</div><h2 id="modalTitle">Plant name</h2><p id="modalScientific" class="scientific"></p>
+    <div id="modalDescription" class="modal-description"></div>
+    <div class="detail-grid"><div><span>LIGHT</span><b id="modalLight">Varies by species</b></div><div><span>WATER</span><b id="modalWater">Check soil first</b></div><div><span>SOIL</span><b id="modalSoil">Well-draining mix</b></div><div><span>PLANTING</span><b id="modalPlanting">See species guidance</b></div></div>
+    <h3>How to plant</h3><ol id="modalSteps" class="plant-steps"></ol>
+    <p class="care-note">Care conditions differ between species and cultivars. Use these beginner tips as a starting point and confirm local requirements before planting.</p>
+    <a id="gbifLink" class="text-btn" href="#" target="_blank" rel="noopener">View this record on GBIF ↗</a>
+  </section>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
